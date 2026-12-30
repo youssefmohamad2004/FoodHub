@@ -4,7 +4,7 @@ require("dotenv").config();
 
 const db = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
-
+const categoryRoutes = require("./routes/categoryRoutes");
 const app = express();
 
 // Middlewares
@@ -41,6 +41,7 @@ app.get("/api/health", async (req, res) => {
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoryRoutes);
 
 // Server port
 const PORT = process.env.PORT || 5000;
