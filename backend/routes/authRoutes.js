@@ -2,6 +2,10 @@ const express = require("express");
 const { body } = require("express-validator");
 
 const {
+  authorize,
+} = require("../middleware/roleMiddleware");
+
+const {
   signup,
   login,
   getMe,
@@ -81,4 +85,18 @@ router.post(
 );
 // GET /api/auth/me
 router.get("/me", protect, getMe);
+// GET /api/auth/admin
+router.get(
+  "/admin",
+  protect,
+  authorize("admin"),
+  (req, res) => {
+    res.status(200).json({
+      success: true,
+      message: "Welcome to the Admin Dashboard",
+      user: req.user,
+    });
+  }
+);
+
 module.exports = router;
