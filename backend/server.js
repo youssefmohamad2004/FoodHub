@@ -2,10 +2,9 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
-// Import database connection
 const db = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
 
-// Create Express application
 const app = express();
 
 // Middlewares
@@ -20,7 +19,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Database connection test
+// Database health check
 app.get("/api/health", async (req, res) => {
   try {
     await db.query("SELECT 1");
@@ -40,13 +39,15 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
 // Server port
 const PORT = process.env.PORT || 5000;
 
 // Start server
 async function startServer() {
   try {
-    // Test database connection
     await db.query("SELECT 1");
 
     console.log("MySQL connected successfully");
