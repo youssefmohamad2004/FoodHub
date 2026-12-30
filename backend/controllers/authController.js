@@ -126,7 +126,16 @@ async function login(req, res) {
   }
 }
 
+// Get current authenticated user
+function getMe(req, res) {
+  return res.status(200).json({
+    success: true,
+    user: req.user,
+  });
+}
+
 module.exports = {
   signup,
   login,
+  getMe,
 };

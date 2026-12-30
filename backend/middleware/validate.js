@@ -1,6 +1,5 @@
 const { validationResult } = require("express-validator");
 
-// Check request validation errors
 function validate(req, res, next) {
   const errors = validationResult(req);
 
