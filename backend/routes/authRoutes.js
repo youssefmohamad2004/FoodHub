@@ -1,7 +1,11 @@
 const express = require("express");
 const { body } = require("express-validator");
 
-const { signup } = require("../controllers/authController");
+const {
+  signup,
+  login,
+} = require("../controllers/authController");
+
 const validate = require("../middleware/validate");
 
 const router = express.Router();
@@ -40,6 +44,35 @@ router.post(
   ],
   validate,
   signup
+);
+
+// POST /api/auth/login
+router.post(
+  "/login",
+  [
+    body("email")
+      .isString()
+      .bail()
+      .trim()
+      .isLength({ max: 150 })
+      .isEmail()
+      .withMessage("Enter a valid email address")
+      .normalizeEmail(),
+
+    body("password")
+      .isString()
+      .bail()
+      .notEmpty()
+      .withMessage("Password is required")
+      .custom((value) => {
+        if (Buffer.byteLength(value, "utf8") > 72) {
+          throw new Error("Password is too long");
+        }
+        return true;
+      }),
+  ],
+  validate,
+  login
 );
 
 module.exports = router;
