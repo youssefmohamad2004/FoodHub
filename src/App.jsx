@@ -12,6 +12,7 @@ import Checkout from "./pages/Checkout";
 import OrderTracking from "./pages/OrderTracking";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import Login from "./pages/Login";
 export default function App() {
   return (
     <>
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/orders/:orderId" element={<OrderTracking />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/login" element={<Login />} />
         </Routes>
       </main>
       <Footer />
