@@ -220,3 +220,11 @@
     font-size: 16px;
   }
 }
+/* Password requirements */
+
+.auth-hint {
+  display: block;
+  font-size: 12px;
+  margin-top: 7px;
+  opacity: 0.7;
+}
