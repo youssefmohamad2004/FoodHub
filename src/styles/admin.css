@@ -825,3 +825,159 @@
     font-size: 19px;
   }
 }
+/* ==============================
+   MESSAGES MANAGEMENT
+================================ */
+
+/* Message Table */
+
+.admin-message-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.admin-message-cell small {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.admin-message-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(46, 125, 91, 0.12);
+  color: #2e7d5b;
+}
+
+.admin-message-subject {
+  min-width: 180px;
+  max-width: 280px;
+  overflow-wrap: anywhere;
+}
+
+.admin-message-subject small {
+  font-size: 11px;
+}
+
+.admin-unread-row td {
+  background: rgba(46, 125, 91, 0.045);
+}
+
+/* Message Status */
+
+.admin-message-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-message-status.unread {
+  color: #2e7d5b;
+  background: rgba(46, 125, 91, 0.14);
+}
+
+.admin-message-status.read {
+  color: inherit;
+  background: rgba(128, 128, 128, 0.12);
+}
+
+/* Message Details */
+
+.admin-message-sender {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  overflow-wrap: anywhere;
+}
+
+.admin-message-sender h5 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.admin-message-sender p {
+  font-size: 13px;
+}
+
+.admin-message-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2e7d5b;
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.admin-message-content {
+  padding: 25px 0;
+}
+
+.admin-message-content h4 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+
+.admin-message-content p {
+  line-height: 1.9;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Message Actions */
+
+.admin-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* Dark Mode */
+
+[data-theme="dark"] .admin-message-icon,
+[data-theme="dark"] .admin-message-status.unread {
+  color: #86efac;
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+  .admin-message-actions {
+    flex-direction: column;
+  }
+
+  .admin-message-actions .btn {
+    width: 100%;
+  }
+
+  .admin-message-avatar {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+
+  .admin-message-content h4 {
+    font-size: 17px;
+  }
+}

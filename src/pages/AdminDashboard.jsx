@@ -2,8 +2,6 @@ import React, { useState } from "react";
 
 import { useNavigate } from "react-router-dom";
 
-import { Mail } from "lucide-react";
-
 import { useAuth } from "../context/AuthContext";
 
 import AdminSidebar from "../components/admin/AdminSidebar";
@@ -16,6 +14,8 @@ import AdminCategories from "../components/admin/AdminCategories";
 
 import AdminOrders from "../components/admin/AdminOrders";
 
+import AdminMessages from "../components/admin/AdminMessages";
+
 import "../styles/dashboard.css";
 import "../styles/admin.css";
 
@@ -27,6 +27,8 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] =
     useState("overview");
 
+  // Logout
+
   function handleLogout() {
     logout();
 
@@ -34,6 +36,8 @@ export default function AdminDashboard() {
       replace: true,
     });
   }
+
+  // Display selected admin module
 
   function renderContent() {
     switch (activeTab) {
@@ -55,13 +59,7 @@ export default function AdminDashboard() {
         return <AdminOrders />;
 
       case "messages":
-        return (
-          <ModulePlaceholder
-            title="Messages Management"
-            icon={Mail}
-            description="Manage customer messages."
-          />
-        );
+        return <AdminMessages />;
 
       default:
         return (
@@ -101,41 +99,5 @@ export default function AdminDashboard() {
       </div>
 
     </section>
-  );
-}
-
-function ModulePlaceholder({
-  title,
-  icon: Icon,
-  description,
-}) {
-  return (
-    <div>
-
-      <div className="admin-section-header">
-
-        <div>
-          <h1>{title}</h1>
-          <p>{description}</p>
-        </div>
-
-      </div>
-
-      <div className="dashboard-panel text-center py-5">
-
-        <Icon
-          size={55}
-          className="text-success mb-3"
-        />
-
-        <h4>{title}</h4>
-
-        <p className="text-muted">
-          This module will be implemented in the next steps.
-        </p>
-
-      </div>
-
-    </div>
   );
 }
