@@ -1,15 +1,27 @@
 import React from "react";
-import { categories } from "../../data/categories";
-export default function CategoryFilter({ value, onChange }) {
+
+import { useCatalog } from "../../context/CatalogContext";
+
+export default function CategoryFilter({
+  value,
+  onChange,
+}) {
+  const { categories } = useCatalog();
+
   return (
-    <div className="category-pills">
-      {categories.map((x) => (
+    <div className="d-flex flex-wrap gap-2 mb-4">
+      {categories.map((category) => (
         <button
-          key={x}
-          className={"pill " + (x === value ? "selected" : "")}
-          onClick={() => onChange(x)}
+          key={category}
+          type="button"
+          className={
+            value === category
+              ? "btn btn-primary"
+              : "btn btn-outline-primary"
+          }
+          onClick={() => onChange(category)}
         >
-          {x}
+          {category}
         </button>
       ))}
     </div>

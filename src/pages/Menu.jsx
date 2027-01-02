@@ -1,64 +1,142 @@
-
 import React, { useMemo, useState } from "react";
+
 import { useSearchParams } from "react-router-dom";
 
 import PageHeader from "../components/common/PageHeader";
+import LoadingSpinner from "../components/common/LoadingSpinner";
+
 import FoodCard from "../components/food/FoodCard";
 import CategoryFilter from "../components/food/CategoryFilter";
 import SearchBar from "../components/food/SearchBar";
 import PriceFilter from "../components/food/PriceFilter";
 import SortDropdown from "../components/food/SortDropdown";
 
-import { foods } from "../data/foods";
+import { useCatalog } from "../context/CatalogContext";
 
 export default function Menu() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
 
-  const [category, setCategory] = useState(
-    params.get("category") || "All"
-  );
+  const {
+    foods,
+    loading,
+    error,
+    refreshCatalog,
+  } = useCatalog();
+
+  const category = params.get("category") || "All";
+
   const [search, setSearch] = useState("");
-  const [price, setPrice] = useState(25);
+  const [priceLimit, setPriceLimit] = useState(null);
   const [sort, setSort] = useState("default");
 
-  // Filter and sort the available dishes
+  // Maximum price from database
+  const maxPrice = Math.max(
+    25,
+    ...foods.map((food) =>
+      Math.ceil(food.price)
+    )
+  );
+
+  const price = priceLimit ?? maxPrice;
+
+  // Change selected category
+  function setCategory(value) {
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+
+      if (value === "All") {
+        next.delete("category");
+      } else {
+        next.set("category", value);
+      }
+
+      return next;
+    });
+  }
+
+  // Filter and sort products
   const results = useMemo(() => {
-    let filteredFoods = foods.filter(
+    const filteredFoods = foods.filter(
       (food) =>
         food.isAvailable &&
-        (category === "All" || food.category === category) &&
-        food.name.toLowerCase().includes(search.trim().toLowerCase()) &&
+        (
+          category === "All" ||
+          food.category === category
+        ) &&
+        food.name
+          .toLowerCase()
+          .includes(search.trim().toLowerCase()) &&
         food.price <= price
     );
 
     if (sort === "low") {
-      filteredFoods.sort((a, b) => a.price - b.price);
+      filteredFoods.sort(
+        (a, b) => a.price - b.price
+      );
     }
 
     if (sort === "high") {
-      filteredFoods.sort((a, b) => b.price - a.price);
+      filteredFoods.sort(
+        (a, b) => b.price - a.price
+      );
     }
 
     if (sort === "popular") {
       filteredFoods.sort(
-        (a, b) => Number(b.isPopular) - Number(a.isPopular)
+        (a, b) =>
+          Number(b.isPopular) -
+          Number(a.isPopular)
       );
     }
 
     if (sort === "rating") {
-      filteredFoods.sort((a, b) => b.rating - a.rating);
+      filteredFoods.sort(
+        (a, b) => b.rating - a.rating
+      );
     }
 
     return filteredFoods;
-  }, [category, search, price, sort]);
 
-  // Reset all filters to their default values
-  const resetFilters = () => {
+  }, [foods, category, search, price, sort]);
+
+  // Reset filters
+  function resetFilters() {
     setCategory("All");
     setSearch("");
-    setPrice(25);
+    setPriceLimit(null);
     setSort("default");
-  };
+  }
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="container py-5 text-center">
+        <LoadingSpinner />
+
+        <p className="mt-3">
+          Loading our menu...
+        </p>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <section className="container section text-center">
+        <div className="alert alert-danger">
+          {error}
+        </div>
+
+        <button
+          className="btn btn-primary"
+          onClick={refreshCatalog}
+        >
+          Try Again
+        </button>
+      </section>
+    );
+  }
 
   return (
     <>
@@ -68,12 +146,14 @@ export default function Menu() {
       />
 
       <section className="container section pt-0">
+
         <CategoryFilter
           value={category}
           onChange={setCategory}
         />
 
         <div className="filter-row">
+
           <SearchBar
             value={search}
             onChange={setSearch}
@@ -81,13 +161,15 @@ export default function Menu() {
 
           <PriceFilter
             value={price}
-            onChange={setPrice}
+            onChange={setPriceLimit}
+            max={maxPrice}
           />
 
           <SortDropdown
             value={sort}
             onChange={setSort}
           />
+
         </div>
 
         <p className="result-count">
@@ -107,20 +189,24 @@ export default function Menu() {
 
         {results.length > 0 ? (
           <div className="food-grid">
+
             {results.map((food) => (
               <FoodCard
                 key={food.id}
                 food={food}
               />
             ))}
+
           </div>
         ) : (
           <div className="empty-state">
+
             <h3>No matching dishes found</h3>
 
             <p>
-              We couldn't find any meals matching your search.
-              Try another keyword, category, or price range.
+              We couldn't find any meals matching
+              your search. Try another keyword,
+              category, or price range.
             </p>
 
             <button
@@ -130,8 +216,10 @@ export default function Menu() {
             >
               Reset Filters
             </button>
+
           </div>
         )}
+
       </section>
     </>
   );
