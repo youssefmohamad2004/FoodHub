@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
-  Utensils,
   Layers,
   ShoppingBag,
   Mail,
@@ -12,7 +11,10 @@ import {
 import { useAuth } from "../context/AuthContext";
 
 import AdminSidebar from "../components/admin/AdminSidebar";
+
 import AdminOverview from "../components/admin/AdminOverview";
+
+import AdminProducts from "../components/admin/AdminProducts";
 
 import "../styles/dashboard.css";
 import "../styles/admin.css";
@@ -25,8 +27,6 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] =
     useState("overview");
 
-  // Logout
-
   function handleLogout() {
     logout();
 
@@ -34,8 +34,6 @@ export default function AdminDashboard() {
       replace: true,
     });
   }
-
-  // Display selected admin module
 
   function renderContent() {
     switch (activeTab) {
@@ -48,13 +46,7 @@ export default function AdminDashboard() {
         );
 
       case "products":
-        return (
-          <ModulePlaceholder
-            title="Products Management"
-            icon={Utensils}
-            description="Manage restaurant products."
-          />
-        );
+        return <AdminProducts />;
 
       case "categories":
         return (
@@ -123,8 +115,6 @@ export default function AdminDashboard() {
     </section>
   );
 }
-
-// Temporary module placeholder
 
 function ModulePlaceholder({
   title,
