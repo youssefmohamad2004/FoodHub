@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
-  Layers,
   ShoppingBag,
   Mail,
 } from "lucide-react";
@@ -16,6 +15,8 @@ import AdminOverview from "../components/admin/AdminOverview";
 
 import AdminProducts from "../components/admin/AdminProducts";
 
+import AdminCategories from "../components/admin/AdminCategories";
+
 import "../styles/dashboard.css";
 import "../styles/admin.css";
 
@@ -27,6 +28,8 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] =
     useState("overview");
 
+  // Logout
+
   function handleLogout() {
     logout();
 
@@ -34,6 +37,8 @@ export default function AdminDashboard() {
       replace: true,
     });
   }
+
+  // Display selected module
 
   function renderContent() {
     switch (activeTab) {
@@ -49,13 +54,7 @@ export default function AdminDashboard() {
         return <AdminProducts />;
 
       case "categories":
-        return (
-          <ModulePlaceholder
-            title="Categories Management"
-            icon={Layers}
-            description="Manage product categories."
-          />
-        );
+        return <AdminCategories />;
 
       case "orders":
         return (
@@ -115,6 +114,8 @@ export default function AdminDashboard() {
     </section>
   );
 }
+
+// Temporary module placeholder
 
 function ModulePlaceholder({
   title,
