@@ -12,25 +12,34 @@ import "./styles/responsive.css";
 import App from "./App";
 
 import { CartProvider } from "./context/CartContext";
-import { OrderProvider } from "./context/OrderContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/AuthContext";
 import { CatalogProvider } from "./context/CatalogContext";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
+
     <BrowserRouter>
+
       <ThemeProvider>
+
         <AuthProvider>
+
           <CatalogProvider>
+
             <CartProvider>
-              <OrderProvider>
-                <App />
-              </OrderProvider>
+
+              <App />
+
             </CartProvider>
+
           </CatalogProvider>
+
         </AuthProvider>
+
       </ThemeProvider>
+
     </BrowserRouter>
+
   </React.StrictMode>
 );

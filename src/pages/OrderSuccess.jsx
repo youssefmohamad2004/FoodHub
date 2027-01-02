@@ -106,21 +106,28 @@ export default function OrderSuccess() {
 
         <div className="d-grid gap-3">
 
-          <Link
-            to="/dashboard"
-            className="btn btn-primary"
-          >
-            My Account
-          </Link>
+  <Link
+    to={`/orders/${order.id}`}
+    className="btn btn-primary"
+  >
+    Track My Order
+  </Link>
 
-          <Link
-            to="/menu"
-            className="btn btn-outline-primary"
-          >
-            Continue Shopping
-          </Link>
+  <Link
+    to="/dashboard"
+    className="btn btn-outline-primary"
+  >
+    My Account
+  </Link>
 
-        </div>
+  <Link
+    to="/menu"
+    className="btn btn-outline-primary"
+  >
+    Continue Shopping
+  </Link>
+
+</div>
 
       </div>
 

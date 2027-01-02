@@ -1,0 +1,163 @@
+/* Order tracking timeline */
+
+.tracking-status-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 35px 0;
+}
+
+.tracking-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  opacity: 0.5;
+}
+
+.tracking-step-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(128, 128, 128, 0.25);
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.tracking-step strong {
+  font-size: 13px;
+}
+
+.tracking-step small {
+  font-size: 11px;
+}
+
+.tracking-step.completed,
+.tracking-step.current {
+  opacity: 1;
+}
+
+.tracking-step.completed .tracking-step-icon,
+.tracking-step.current .tracking-step-icon {
+  background: #2e7d5b;
+  color: white;
+  border-color: #2e7d5b;
+}
+
+.tracking-step.current .tracking-step-icon {
+  box-shadow: 0 0 0 5px rgba(46, 125, 91, 0.15);
+}
+
+.tracking-step.current strong {
+  color: #2e7d5b;
+}
+
+/* Tracking information */
+
+.tracking-live {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(46, 125, 91, 0.08);
+  margin-bottom: 25px;
+  font-size: 13px;
+}
+
+.tracking-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2e7d5b;
+}
+
+.tracking-live button {
+  margin-left: auto;
+}
+
+/* Ordered products */
+
+.tracking-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+}
+
+.tracking-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.tracking-item-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tracking-item-info small {
+  display: block;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.tracking-item-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Dark mode */
+
+[data-theme="dark"] .tracking-step.current strong {
+  color: #75c69b;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 767px) {
+  .tracking-status-list {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .tracking-step {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    text-align: left;
+    column-gap: 15px;
+    row-gap: 3px;
+  }
+
+  .tracking-step-icon {
+    grid-row: span 2;
+    width: 45px;
+    height: 45px;
+  }
+
+  .tracking-step strong {
+    font-size: 14px;
+    align-self: end;
+  }
+
+  .tracking-step small {
+    align-self: start;
+  }
+
+  .tracking-live button {
+    margin-left: 0;
+  }
+
+  .tracking-item img {
+    width: 50px;
+    height: 50px;
+  }
+}

@@ -95,9 +95,15 @@ export default function App() {
           {/* Order Tracking Route */}
 
           <Route
-            path="/orders/:orderId"
-            element={<OrderTracking />}
-          />
+  path="/orders/:orderId"
+  element={
+    <ProtectedRoute
+      allowedRoles={["customer", "admin"]}
+    >
+      <OrderTracking />
+    </ProtectedRoute>
+  }
+/>
 
           {/* Customer Dashboard */}
 
