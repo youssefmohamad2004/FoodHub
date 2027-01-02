@@ -1,0 +1,153 @@
+/* Desktop authentication */
+
+.nav-auth-desktop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 5px;
+}
+
+/* Mobile authentication */
+
+.nav-auth-mobile {
+  display: none;
+}
+
+/* Login button */
+
+.nav-auth-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border: 1px solid #2e7d5b;
+  border-radius: 9px;
+  color: #2e7d5b !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.nav-auth-login:hover {
+  background: rgba(46, 125, 91, 0.1);
+}
+
+/* Signup button */
+
+.nav-auth-signup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  background: #2e7d5b;
+  color: #ffffff !important;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.nav-auth-signup:hover {
+  background: #246649;
+}
+
+/* Account button */
+
+.nav-auth-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: rgba(46, 125, 91, 0.1);
+  color: #2e7d5b !important;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-auth-account:hover {
+  background: rgba(46, 125, 91, 0.18);
+}
+
+/* Logout button */
+
+.nav-auth-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.nav-auth-logout:hover {
+  color: #dc3545;
+  border-color: #dc3545;
+  background: rgba(220, 53, 69, 0.05);
+}
+
+/* Dark mode */
+
+[data-theme="dark"] .nav-auth-login,
+[data-theme="dark"] .nav-auth-account {
+  color: #75c69b !important;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .nav-auth-account span,
+  .nav-auth-logout span {
+    display: none;
+  }
+
+  .nav-auth-desktop {
+    gap: 6px;
+  }
+
+  .nav-auth-login,
+  .nav-auth-signup {
+    padding: 8px 10px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .nav-auth-desktop {
+    display: none;
+  }
+
+  .nav-auth-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding-top: 15px;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  .nav-auth-mobile .nav-auth-login,
+  .nav-auth-mobile .nav-auth-signup,
+  .nav-auth-mobile .nav-auth-account,
+  .nav-auth-mobile .nav-auth-logout {
+    width: 100%;
+    padding: 12px;
+  }
+}

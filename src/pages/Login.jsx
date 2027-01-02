@@ -3,6 +3,7 @@ import {
   Link,
   Navigate,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
@@ -11,12 +12,14 @@ import "../styles/auth.css";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const {
-    login,
-    loading,
-    isAuthenticated,
-  } = useAuth();
+ const {
+  login,
+  loading,
+  isAuthenticated,
+  user,
+} = useAuth();
 
   const [form, setForm] = useState({
     email: "",
@@ -27,6 +30,23 @@ export default function Login() {
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
+  function getDestination(role) {
+  const from = location.state?.from?.pathname;
+
+  if (role === "admin") {
+    return "/admin";
+  }
+
+  if (
+    role === "customer" &&
+    ["/dashboard", "/checkout"].includes(from)
+  ) {
+    return from;
+  }
+
+  return "/dashboard";
+}
 
   // Update form values
   function handleChange(e) {
@@ -89,7 +109,10 @@ export default function Login() {
         return;
       }
 
-      navigate("/", { replace: true });
+      navigate(
+  getDestination(result.user.role),
+  { replace: true }
+);
 
     } catch (error) {
       setServerError(
@@ -111,8 +134,13 @@ export default function Login() {
 
   // Redirect authenticated users
   if (isAuthenticated) {
-    return <Navigate to="/" replace />;
-  }
+  return (
+    <Navigate
+      to={getDestination(user?.role)}
+      replace
+    />
+  );
+}
 
   return (
     <section className="auth-page">

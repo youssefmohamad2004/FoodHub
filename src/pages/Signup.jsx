@@ -14,10 +14,11 @@ export default function Signup() {
   const navigate = useNavigate();
 
   const {
-    signup,
-    loading,
-    isAuthenticated,
-  } = useAuth();
+  signup,
+  loading,
+  isAuthenticated,
+  user,
+} = useAuth();
 
   // Form data
   const [form, setForm] = useState({
@@ -147,7 +148,7 @@ export default function Signup() {
       }
 
       // Signup and login successful
-      navigate("/", { replace: true });
+      navigate("/dashboard", { replace: true });
 
     } catch (error) {
       setServerError(
@@ -168,9 +169,14 @@ export default function Signup() {
   }
 
   // Redirect logged-in users
-  if (isAuthenticated) {
-    return <Navigate to="/" replace />;
-  }
+ if (isAuthenticated) {
+  return (
+    <Navigate
+      to={user?.role === "admin" ? "/admin" : "/dashboard"}
+      replace
+    />
+  );
+}
 
   return (
     <section className="auth-page">
